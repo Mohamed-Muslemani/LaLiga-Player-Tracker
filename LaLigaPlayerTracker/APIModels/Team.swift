@@ -36,7 +36,7 @@ struct League: Codable {
 struct Standings: Codable, Identifiable {
     static var exampleStandings = Standings(
         id: 1,
-        team: Team.init(id: 1, name: "Real Madrid CF", logo: "https://media.api-sports.io/football/teams/541.png"),
+        team: Team.exampleTeam,
         points: 100,
         goalsDiff: 100,
         all: .init(played: 10, win: 10, draw: 0, lose: 0, goals: .init(theirs: 100, against: 100)))
@@ -56,6 +56,7 @@ struct Standings: Codable, Identifiable {
 }
 
 struct Team: Codable, Identifiable, Hashable{
+    static var exampleTeam = Team(id: 1, name: "Real Madrid CF", logo: "https://media.api-sports.io/football/teams/541.png")
     let id: Int
     let name: String
     let logo: String

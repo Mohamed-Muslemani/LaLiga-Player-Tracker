@@ -18,16 +18,16 @@ struct PlayerStat: Codable {
 
 // Specific Data from API by json key
 struct Player: Codable, Identifiable, Hashable {
-    let id: String
-    let name: String
-    let firstname: String
-    let lastname: String
+    let id: Int
+    let name: String?
+    let firstname: String?
+    let lastname: String?
     let age: Int
-    let nationality: String
-    let height: String
-    let weight: String
+    let nationality: String?
+    let height: String?
+    let weight: String?
     let injured: Bool
-    let photo: String
+    let photo: String?
 }
 
 struct Statistics: Codable {

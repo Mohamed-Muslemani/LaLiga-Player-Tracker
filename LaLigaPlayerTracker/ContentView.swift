@@ -13,12 +13,12 @@ struct ContentView: View {
     
     // Grid Columns
     var gridColumns = [
-        GridItem(.fixed(10)),
+        GridItem(.fixed(25)),
         GridItem(.flexible(), alignment: .leading),
+        GridItem(.fixed(30)),
+        GridItem(.fixed(30)),
         GridItem(.fixed(20)),
-        GridItem(.fixed(20)),
-        GridItem(.fixed(20)),
-        GridItem(.fixed(20)),
+        GridItem(.fixed(25)),
         GridItem(.fixed(30)),
         GridItem(.fixed(35)),
     ]
@@ -39,18 +39,21 @@ struct ContentView: View {
                     }
                     
                     ForEach(result[0].league.standings[0]) {team in
-                        LazyVGrid(columns: gridColumns) {
-                            Text("\(team.id)")
-                            HStack {
-                                ImageView(path: team.team.logo)
-                                Text(team.team.name)
+                        
+                        NavigationLink(destination: RosterView(team: team.team)) {
+                            LazyVGrid(columns: gridColumns) {
+                                Text("\(team.id)")
+                                HStack {
+                                    ImageView(path: team.team.logo)
+                                    Text(team.team.name)
+                                }
+                                Text("\(team.all.played)")
+                                Text("\(team.all.win)")
+                                Text("\(team.all.draw)")
+                                Text("\(team.all.lose)")
+                                Text("\(team.goalsDiff)")
+                                Text("\(team.points)")
                             }
-                            Text("\(team.all.played)")
-                            Text("\(team.all.win)")
-                            Text("\(team.all.draw)")
-                            Text("\(team.all.lose)")
-                            Text("\(team.goalsDiff)")
-                            Text("\(team.points)")
                         }
                     }
                 }
@@ -62,38 +65,38 @@ struct ContentView: View {
     }
     
     //MARK: Fetch Data
-//    func fetchData() {
-//        Task {
-//            // Url to get results
-//            let urlString = "https://v3.football.api-sports.io/standings?league=140&season=2022"
-//            
-//            // Check if URL
-//            guard let url = URL(string: urlString) else{ return }
-//            
-//            var request = URLRequest(url: url)
-//            request.addValue( "eb5ffd2b570013d9de8711c3fc98053f", forHTTPHeaderField: "x-apisports-key")
-//            
-//            do {
-//                // Fetch data from URL
-//                let (data, _) = try await URLSession.shared.data(for: request)
-//                
-//                let decoder = JSONDecoder()
-//                
-//                // Decode Data
-//                let fetchResults = try decoder.decode(StandingsResponse.self, from: data)
-//                result = fetchResults.response
-//                
-//            } catch DecodingError.valueNotFound(let type, let contect){
-//                print("The value was not found - \(type). \(contect.debugDescription)")
-//            } catch DecodingError.typeMismatch(let type, let context){
-//                print("The type does not match - \(type). \(context.debugDescription)")
-//            } catch DecodingError.keyNotFound(let key, let context){
-//                print("There is no key - \(key). \(context.debugDescription)")
-//            } catch {
-//                print("there was an error - \(error.localizedDescription)")
-//            }
-//        }
-//    }
+    func fetchData() {
+        Task {
+            // Url to get results
+            let urlString = "https://v3.football.api-sports.io/standings?league=140&season=2022"
+            
+            // Check if URL
+            guard let url = URL(string: urlString) else{ return }
+            
+            var request = URLRequest(url: url)
+            request.addValue( "eb5ffd2b570013d9de8711c3fc98053f", forHTTPHeaderField: "x-apisports-key")
+            
+            do {
+                // Fetch data from URL
+                let (data, _) = try await URLSession.shared.data(for: request)
+                
+                let decoder = JSONDecoder()
+                
+                // Decode Data
+                let fetchResults = try decoder.decode(StandingsResponse.self, from: data)
+                result = fetchResults.response
+                
+            } catch DecodingError.valueNotFound(let type, let contect){
+                print("The value was not found - \(type). \(contect.debugDescription)")
+            } catch DecodingError.typeMismatch(let type, let context){
+                print("The type does not match - \(type). \(context.debugDescription)")
+            } catch DecodingError.keyNotFound(let key, let context){
+                print("There is no key - \(key). \(context.debugDescription)")
+            } catch {
+                print("there was an error - \(error.localizedDescription)")
+            }
+        }
+    }
 }
 
 #Preview {
