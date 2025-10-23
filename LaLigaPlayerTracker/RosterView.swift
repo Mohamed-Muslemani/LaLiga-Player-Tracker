@@ -14,9 +14,13 @@ struct RosterView: View {
     var body: some View {
         List {
             ForEach(squad[0].players) { player in
-                Text(player.name ?? "No Name")
+                
+                NavigationLink(destination: PlayerDetailView(player: player)) {
+                    Text(player.name ?? "No Name")
+                }
             }
         }
+        .navigationTitle(Text("\(team.name)"))
 //        .onAppear(perform: fetchData)
     }
     
@@ -55,5 +59,7 @@ struct RosterView: View {
 }
 
 #Preview {
-    RosterView(team: Team.exampleTeam)
+    NavigationStack {
+        RosterView(team: Team.exampleTeam)
+    }
 }

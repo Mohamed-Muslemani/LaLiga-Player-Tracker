@@ -12,6 +12,21 @@ struct PlayerStats: Codable {
 }
 
 struct PlayerStat: Codable {
+    static var examplePlayerStat = PlayerStat(
+        player: Player(
+            id: 1,
+            name: "Mohamed Muslemani",
+            firstname: "Mohamed",
+            lastname: "Muslemani",
+            age: 25,
+            nationality: nil,
+            height: nil,
+            weight: nil,
+            injured: false,
+            photo: nil
+        ),
+        statistics: []
+    )
     let player: Player
     let statistics: [Statistics]
 }
