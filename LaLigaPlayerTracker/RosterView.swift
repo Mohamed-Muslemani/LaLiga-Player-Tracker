@@ -9,22 +9,21 @@ import SwiftUI
 
 struct RosterView: View {
     var team: Team
-    @State private var playersStats: [PlayerStat] = []
+    @State var squad: [Squad] = [Squad.exampleSquad]
+    
     var body: some View {
         List {
-            ForEach(playersStats, id: \.player.id) { playerStat in
-                if(playerStat.statistics[0].team.id == team.id){
-                    Text(playerStat.player.name ?? "No name")
-                }
+            ForEach(squad[0].players) { player in
+                Text(player.name ?? "No Name")
             }
         }
-//        }.onAppear(perform: fetchData)
+//        .onAppear(perform: fetchData)
     }
     
     func fetchData() {
         Task {
             // Url to get results
-            let urlString = "https://v3.football.api-sports.io/players?league=140&season=2022"
+            let urlString = "https://v3.football.api-sports.io/players/squads?team=\(team.id)"
             
             // Check if URL
             guard let url = URL(string: urlString) else{ return }
@@ -39,8 +38,8 @@ struct RosterView: View {
                 let decoder = JSONDecoder()
                 
                 // Decode Data
-                let fetchResults = try decoder.decode(PlayerStats.self, from: data)
-                playersStats = fetchResults.response
+                let fetchResults = try decoder.decode(SquadResponse.self, from: data)
+                squad = fetchResults.response
                 
             } catch DecodingError.valueNotFound(let type, let contect){
                 print("The value was not found - \(type). \(contect.debugDescription)")
