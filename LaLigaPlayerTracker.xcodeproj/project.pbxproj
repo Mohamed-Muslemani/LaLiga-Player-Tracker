@@ -6,7 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		233ED4CE2EBA9E4800544F05 /* FavouritePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 233ED4CD2EBA9E4800544F05 /* FavouritePlayer.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		233ED4CD2EBA9E4800544F05 /* FavouritePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavouritePlayer.swift; sourceTree = "<group>"; };
 		23BD4AC12E7AFFDA009D10FF /* LaLigaPlayerTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LaLigaPlayerTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -32,6 +37,7 @@
 		23BD4AB82E7AFFDA009D10FF = {
 			isa = PBXGroup;
 			children = (
+				233ED4CD2EBA9E4800544F05 /* FavouritePlayer.swift */,
 				23BD4AC32E7AFFDA009D10FF /* LaLigaPlayerTracker */,
 				23BD4AC22E7AFFDA009D10FF /* Products */,
 			);
@@ -119,6 +125,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				233ED4CE2EBA9E4800544F05 /* FavouritePlayer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
