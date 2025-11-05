@@ -13,8 +13,10 @@ struct PlayerDetailView: View {
     @State private var playerStats: [PlayerStat] = [PlayerStat.examplePlayerStat]
     
     var body: some View {
-        VStack {
-            Text((playerStats.isEmpty ? "No Data" : playerStats[0].player.name) ?? "No name")
+        ScrollView {
+            VStack {
+                Text((playerStats.isEmpty ? "No Data" : playerStats[0].player.name) ?? "No name")
+            }
         }
 //        .onAppear(perform: fetchData)
     }

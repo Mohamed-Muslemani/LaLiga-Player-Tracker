@@ -11,7 +11,7 @@ import SwiftData
 
 @Model class FavouritePlayer {
     static let exampleFavouritePlayer: FavouritePlayer = FavouritePlayer(
-        name: "Mohamed", age: 25, team: "FC Barcelona", nationality: "Canada", height: "6ft", weight: "240lbs", injured: false, photo: "", goals: 2, assists: 4
+        name: "Mohamed", age: 25, team: "FC Barcelona", nationality: "Canada", height: "6ft", weight: "240lbs", injured: false, photo: "", goals: 2, assists: 4, position: "Defender"
     )
     
     @Attribute(.unique) var name: String
@@ -24,9 +24,10 @@ import SwiftData
     var photo: String
     var goals: Int
     var assists: Int
+    var position: String
     var notes: String
     
-    init(name: String, age: Int, team: String, nationality: String, height: String, weight: String, injured: Bool, photo: String, goals: Int, assists: Int, notes: String = "") {
+    init(name: String, age: Int, team: String, nationality: String, height: String, weight: String, injured: Bool, photo: String, goals: Int, assists: Int, position: String, notes: String = "") {
         self.name = name
         self.age = age
         self.team = team
@@ -37,6 +38,7 @@ import SwiftData
         self.photo = photo
         self.goals = goals
         self.assists = assists
+        self.position = position
         self.notes = notes
     }
     

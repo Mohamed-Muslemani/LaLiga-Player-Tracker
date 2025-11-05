@@ -13,14 +13,13 @@ struct MainView: View {
     var body: some View {
         //Tab View
         TabView {
-            //Audiobook List Tab
+            //Standings List Tab
             Tab("Standings", systemImage: "trophy") {
                 ContentView()
             }
             
-            //Saved Books Tab
+            //Saved Favourites Tab
             Tab("Favourites", systemImage: "heart.fill") {
-//                SavedAudioBookView()
             }.badge(favPlayers.count)
         }
     }
