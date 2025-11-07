@@ -15,7 +15,24 @@ struct PlayerDetailView: View {
     var body: some View {
         ScrollView {
             VStack {
-                Text((playerStats.isEmpty ? "No Data" : playerStats[0].player.name) ?? "No name")
+                if let player = playerStats.first?.player {
+                    ImageView(path: player.photo ?? "")
+                    Text(player.name ?? "No Name")
+                    Text(player.nationality ?? "No Nationality")
+                } else {
+                    Text("No Player Data!")
+                }
+                
+                if let statsArray = playerStats.first?.statistics {
+                    if let stats = statsArray.first {
+                        Text(stats.games.position)
+                        stats.games.captain ? Text("Captain") : Text("Not Captain")
+                    } else {
+                        Text("No Stats Data!")
+                    }
+                } else {
+                    Text("No Stats Data!")
+                }
             }
         }
 //        .onAppear(perform: fetchData)

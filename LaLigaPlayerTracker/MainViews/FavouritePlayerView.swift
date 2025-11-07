@@ -38,6 +38,7 @@ struct FavouritePlayerView: View {
                 }
             }
             .navigationTitle("Favourite Players")
+            
         }
     }
 }

@@ -12,7 +12,7 @@ import SwiftUI
 struct LaLigaPlayerTrackerApp: App {
     var body: some Scene {
         WindowGroup {
-            
+            MainView()
         }.modelContainer(for: FavouritePlayer.self)
     }
 }
