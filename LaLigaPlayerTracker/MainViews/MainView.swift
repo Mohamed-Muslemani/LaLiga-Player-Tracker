@@ -10,17 +10,30 @@ import SwiftUI
 
 struct MainView: View {
     @Query var favPlayers: [FavouritePlayer] = []
+    @AppStorage("showOnboarding") var showOnboarding: Bool = true
+    
     var body: some View {
-        //Tab View
-        TabView {
-            //Standings List Tab
-            Tab("Standings", systemImage: "trophy") {
-                ContentView()
+        if showOnboarding{
+            TabView{
+                OnboardingView(onBoarding: $showOnboarding, titleText: "Welcome to LaLiga Player Tracker", descriptiontText: "Track and favorite your favorite LaLiga players. Choose from different options to see their stats.", image: "")
+                OnboardingView(onBoarding:$showOnboarding, titleText: "Select a Team", descriptiontText: "You can select a team to see their players and their stats.", image: "")
+                OnboardingView(onBoarding: $showOnboarding, titleText: "Favorite Players", descriptiontText: "Either by clicking on the heart icon or by double tapping on a player's name, you can add them to your favorites list.", image: "")
+                OnboardingView(onBoarding: $showOnboarding, titleText: "Delete Players", descriptiontText: "Either by clicking on the x icon or by long pressing on a player's name, you can delete them from your favorites list. Or swipe left on a player in the favorites list.", image: "")
+                OnboardingView(onBoarding: $showOnboarding, titleText: "Ready?", descriptiontText: "Thank you for choosing this app!", image: "", lastIndex:  true)
+            }.tabViewStyle(.page)
+                .indexViewStyle(PageIndexViewStyle(backgroundDisplayMode: .always))
+        } else {
+            //Tab View
+            TabView {
+                //Standings List Tab
+                Tab("Standings", systemImage: "trophy") {
+                    ContentView()
+                }
+                
+                //Saved Favourites Tab
+                Tab("Favourites", systemImage: "heart.fill") {
+                }.badge(favPlayers.count)
             }
-            
-            //Saved Favourites Tab
-            Tab("Favourites", systemImage: "heart.fill") {
-            }.badge(favPlayers.count)
         }
     }
 }
