@@ -9,6 +9,7 @@ import SwiftData
 import SwiftUI
 
 struct MainView: View {
+    // Image by Marcus Hartmann from Pixabay for App Icon
     @Query var favPlayers: [FavouritePlayer] = []
     @AppStorage("showOnboarding") var showOnboarding: Bool = true
     

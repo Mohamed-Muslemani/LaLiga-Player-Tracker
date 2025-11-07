@@ -11,6 +11,7 @@ struct PlayerDetailView: View {
     var player: PlayerSquad
     
     @State private var playerStats: [PlayerStat] = [PlayerStat.examplePlayerStat]
+    @State private var alertIsShowing: Bool = false
     
     var body: some View {
         ScrollView {
@@ -36,6 +37,14 @@ struct PlayerDetailView: View {
             }
         }
 //        .onAppear(perform: fetchData)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button("Info", systemImage: "info.circle") {
+                    alertIsShowing.toggle()
+                }
+            }
+            
+        }
     }
     
     //MARK: Fetch Data
