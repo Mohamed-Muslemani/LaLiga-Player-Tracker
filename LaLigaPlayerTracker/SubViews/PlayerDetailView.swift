@@ -5,10 +5,17 @@
 //  Created by Mohamed Muslemani on 2025-10-23.
 //
 
+import SwiftData
 import SwiftUI
 
 struct PlayerDetailView: View {
+    @Environment(\.modelContext) private var context
+
     var player: PlayerSquad
+    
+    @Query var favourites: [FavouritePlayer]
+    
+    private var isFavorite: Bool { favourites.contains(where: { $0.name == player.name }) }
     
     @State private var playerStats: [PlayerStat] = [PlayerStat.examplePlayerStat]
     @State private var alertIsShowing: Bool = false
@@ -39,7 +46,7 @@ struct PlayerDetailView: View {
 //        .onAppear(perform: fetchData)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Info", systemImage: "info.circle") {
+                Button("Favorite Player", systemImage: isFavorite ? "heart.fill" : "heart") {
                     alertIsShowing.toggle()
                 }
             }

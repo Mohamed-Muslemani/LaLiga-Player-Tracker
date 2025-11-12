@@ -41,6 +41,4 @@ import SwiftData
         self.position = position
         self.notes = notes
     }
-    
-    
 }
