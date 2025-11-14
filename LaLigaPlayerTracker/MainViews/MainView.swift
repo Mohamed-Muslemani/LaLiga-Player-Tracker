@@ -16,11 +16,37 @@ struct MainView: View {
     var body: some View {
         if showOnboarding{
             TabView{
-                OnboardingView(onBoarding: $showOnboarding, titleText: "Welcome to LaLiga Player Tracker", descriptiontText: "Track and favorite your favorite LaLiga players. Choose from different options to see their stats.", image: "")
-                OnboardingView(onBoarding:$showOnboarding, titleText: "Select a Team", descriptiontText: "You can select a team to see their players and their stats.", image: "")
-                OnboardingView(onBoarding: $showOnboarding, titleText: "Favorite Players", descriptiontText: "Either by clicking on the heart icon or by double tapping on a player's name, you can add them to your favorites list.", image: "")
-                OnboardingView(onBoarding: $showOnboarding, titleText: "Delete Players", descriptiontText: "Either by clicking on the x icon or by long pressing on a player's name, you can delete them from your favorites list. Or swipe left on a player in the favorites list.", image: "")
-                OnboardingView(onBoarding: $showOnboarding, titleText: "Ready?", descriptiontText: "Thank you for choosing this app!", image: "", lastIndex:  true)
+                OnboardingView(
+                    onBoarding: $showOnboarding,
+                    titleText: "Welcome to LaLiga Player Tracker",
+                    descriptiontText: "Track and favorite your favorite LaLiga players. Choose from different options to see their stats.",
+                    image: "soccerball"
+                )
+                OnboardingView(
+                    onBoarding: $showOnboarding,
+                    titleText: "Select a Team",
+                    descriptiontText: "You can select a team to see their players and their stats.",
+                    image: "list.bullet.rectangle"
+                )
+                OnboardingView(
+                    onBoarding: $showOnboarding,
+                    titleText: "Favorite Players",
+                    descriptiontText: "Either by clicking on the heart icon or by double tapping on a player's name, you can add them to your favorites list.",
+                    image: "star.fill"
+                )
+                OnboardingView(
+                    onBoarding: $showOnboarding,
+                    titleText: "Delete Players",
+                    descriptiontText: "Either by clicking on the x icon or by long pressing on a player's name, you can delete them from your favorites list. Or swipe left on a player in the favorites list.",
+                    image: "trash"
+                )
+                OnboardingView(
+                    onBoarding: $showOnboarding,
+                    titleText: "Ready?",
+                    descriptiontText: "Thank you for choosing this app!",
+                    image: "checkmark.seal.fill",
+                    lastIndex:  true
+                )
             }.tabViewStyle(.page)
                 .indexViewStyle(PageIndexViewStyle(backgroundDisplayMode: .always))
         } else {
@@ -33,6 +59,7 @@ struct MainView: View {
                 
                 //Saved Favourites Tab
                 Tab("Favourites", systemImage: "heart.fill") {
+                    FavouritePlayerView()
                 }.badge(favPlayers.count)
             }
         }

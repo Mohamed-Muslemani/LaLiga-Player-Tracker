@@ -13,11 +13,14 @@ struct RosterView: View {
     
     var body: some View {
         List {
-            ForEach(squad[0].players) { player in
-                
-                NavigationLink(destination: PlayerDetailView(player: player)) {
-                    Text(player.name ?? "No Name")
+            if let currentSquad = squad.first {
+                ForEach(currentSquad.players) { player in
+                    NavigationLink(destination: PlayerDetailView(player: player)) {
+                        Text(player.name ?? "No Name")
+                    }
                 }
+            } else {
+                Text("No players available.")
             }
         }
         .navigationTitle(Text("\(team.name)"))

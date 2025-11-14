@@ -37,11 +37,11 @@ struct Player: Codable, Identifiable, Hashable {
     let name: String?
     let firstname: String?
     let lastname: String?
-    let age: Int
+    let age: Int?
     let nationality: String?
     let height: String?
     let weight: String?
-    let injured: Bool
+    let injured: Bool?
     let photo: String?
 }
 
@@ -64,9 +64,9 @@ struct Game: Codable {
     let lineups: Int?
     let minutes: Int?
     let number: Int?
-    let position: String
+    let position: String?
     let rating: String?
-    let captain: Bool
+    let captain: Bool?
 }
 
 struct Shot: Codable {

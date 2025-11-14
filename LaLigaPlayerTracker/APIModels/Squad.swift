@@ -18,7 +18,7 @@ struct Squad: Codable {
 
 struct PlayerSquad: Codable, Identifiable, Hashable {
     static var exampleSquadPlayer = PlayerSquad(id: 1, name: "Mohamed Muslemani", age: 25, number: 10, position: "Forward", photo: "")
-    var id: Int?
+    var id: Int
     var name: String?
     var age: Int?
     var number: Int?

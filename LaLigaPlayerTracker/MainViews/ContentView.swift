@@ -12,55 +12,64 @@ struct ContentView: View {
     @State var result: [Leagues] = [Leagues.exampleLeagues]
     
     // Grid Columns
-    var gridColumns = [
-        GridItem(.fixed(25)),
-        GridItem(.flexible(), alignment: .leading),
-        GridItem(.fixed(30)),
-        GridItem(.fixed(30)),
-        GridItem(.fixed(20)),
-        GridItem(.fixed(25)),
-        GridItem(.fixed(30)),
-        GridItem(.fixed(35)),
+     var gridColumns = [
+        GridItem(.flexible(minimum: 25)),
+        GridItem(.flexible(minimum: 150,), alignment: .leading),
+        GridItem(.flexible(minimum: 30)),
+        GridItem(.flexible(minimum: 30)),
+        GridItem(.flexible(minimum: 20)),
+        GridItem(.flexible(minimum: 25)),
+        GridItem(.flexible(minimum: 30)),
+        GridItem(.flexible(minimum: 35))
     ]
     
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack {
-                    LazyVGrid(columns: gridColumns) {
-                        Text("")
-                        Text("Team")
-                        Text("P")
-                        Text("W")
-                        Text("D")
-                        Text("L")
-                        Text("GD")
-                        Text("PTS")
-                    }
-                    
-                    ForEach(result[0].league.standings[0]) {team in
+                ScrollView(.horizontal) {
+                    VStack {
+                        LazyVGrid(columns: gridColumns) {
+                            Text("")
+                            Text("Team")
+                            Text("P")
+                            Text("W")
+                            Text("D")
+                            Text("L")
+                            Text("GD")
+                            Text("PTS")
+                        }
                         
-                        NavigationLink(destination: RosterView(team: team.team)) {
-                            LazyVGrid(columns: gridColumns) {
-                                Text("\(team.id)")
-                                HStack {
-                                    ImageView(path: team.team.logo)
-                                    Text(team.team.name)
+                        if let league = result.first?.league,
+                           let standings = league.standings.first {
+                            ForEach(standings) { team in
+                                
+                                NavigationLink(destination: RosterView(team: team.team)) {
+                                    LazyVGrid(columns: gridColumns) {
+                                        Text("\(team.id)")
+                                        HStack {
+                                            ImageView(path: team.team.logo)
+                                            Text(team.team.name)
+                                        }
+                                        Text("\(team.all.played)")
+                                        Text("\(team.all.win)")
+                                        Text("\(team.all.draw)")
+                                        Text("\(team.all.lose)")
+                                        Text("\(team.goalsDiff)")
+                                        Text("\(team.points)")
+                                    }
                                 }
-                                Text("\(team.all.played)")
-                                Text("\(team.all.win)")
-                                Text("\(team.all.draw)")
-                                Text("\(team.all.lose)")
-                                Text("\(team.goalsDiff)")
-                                Text("\(team.points)")
                             }
+                        } else {
+                            Text("No standings data available.")
+                                .padding()
                         }
                     }
+                    .padding(.top, 10)
                 }
+                
+                .navigationTitle("La Liga Standings")
+//                .onAppear(perform: fetchData)
             }
-            
-            .navigationTitle("La Liga Standings")
-//            .onAppear(perform: fetchData)
         }
     }
     

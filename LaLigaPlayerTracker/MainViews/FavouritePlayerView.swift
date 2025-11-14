@@ -26,19 +26,34 @@ struct FavouritePlayerView: View {
                 LazyVGrid(columns: gridColumns) {
                     ForEach(favPlayers, id: \.name) { player in
                         NavigationLink(value: player) {
-                            VStack {
+                            VStack(spacing: 8) {
+
                                 ImageView(path: player.photo)
-                                VStack {
-                                    Text(player.name)
-                                    Text(player.position)
-                                }
+                                    .frame(width: 70, height: 70)
+                                    .clipShape(Circle())
+                                    .shadow(radius: 4)
+
+                                Text(player.name)
+                                    .font(.headline)
+
+                                Text(player.position)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
                             }
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(.thinMaterial)
+                            .cornerRadius(16)
+                            .shadow(radius: 2)
+
                         }
                     }
                 }
             }
             .navigationTitle("Favourite Players")
-            
+            .navigationDestination(for: FavouritePlayer.self) { player in
+                FavouritePlayerDetailView(favouritePlayer: player)
+            }
         }
     }
 }
