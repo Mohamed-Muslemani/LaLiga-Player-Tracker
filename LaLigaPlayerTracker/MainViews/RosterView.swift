@@ -24,7 +24,7 @@ struct RosterView: View {
             }
         }
         .navigationTitle(Text("\(team.name)"))
-//        .onAppear(perform: fetchData)
+        .onAppear(perform: fetchData)
     }
     
     func fetchData() {

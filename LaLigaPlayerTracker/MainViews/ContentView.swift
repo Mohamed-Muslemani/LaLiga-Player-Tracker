@@ -48,6 +48,7 @@ struct ContentView: View {
                                         Text("\(team.id)")
                                         HStack {
                                             ImageView(path: team.team.logo)
+                                                .frame(width: 30, height: 30)
                                             Text(team.team.name)
                                         }
                                         Text("\(team.all.played)")
@@ -68,7 +69,7 @@ struct ContentView: View {
                 }
                 
                 .navigationTitle("La Liga Standings")
-//                .onAppear(perform: fetchData)
+                .onAppear(perform: fetchData)
             }
         }
     }

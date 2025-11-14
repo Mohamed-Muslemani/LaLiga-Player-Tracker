@@ -16,14 +16,11 @@ struct ImageView: View {
                     .resizable()
                     .scaledToFit()
                     .clipShape(.circle)
-                    .frame(width: 44, height: 44)
             }else if phase.error != nil {
                 Image(systemName: "questionmark.circle")
                     .resizable()
                     .aspectRatio(contentMode: .fit)
-                    .frame(width: 44, height: 44)
                     .foregroundStyle(.gray)
-                    
             }else {
                 ProgressView()
             }

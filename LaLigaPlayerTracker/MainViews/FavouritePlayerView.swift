@@ -15,6 +15,9 @@ struct FavouritePlayerView: View {
     
     @Query var favPlayers: [FavouritePlayer]
     
+    @State private var deleteAlertIsShowing: Bool = false
+    @State private var favouritePlayerToDelete: FavouritePlayer?
+    
     var gridColumns = [
         GridItem(.flexible()),
         GridItem(.flexible())
@@ -45,14 +48,29 @@ struct FavouritePlayerView: View {
                             .background(.thinMaterial)
                             .cornerRadius(16)
                             .shadow(radius: 2)
-
+                            .onLongPressGesture {
+                                favouritePlayerToDelete = player
+                                deleteAlertIsShowing.toggle()
+                            }
                         }
+                        
                     }
                 }
             }
             .navigationTitle("Favourite Players")
             .navigationDestination(for: FavouritePlayer.self) { player in
                 FavouritePlayerDetailView(favouritePlayer: player)
+            }
+            .alert("Do you want to delete from favourites", isPresented: $deleteAlertIsShowing) {
+                Button("Cancel", role: .cancel) { }
+                Button("Delete", role: .destructive) {
+                    if let player = favouritePlayerToDelete {
+                        context.delete(player)
+                    }
+                    if context.hasChanges {
+                        try? context.save()
+                    }
+                }
             }
         }
     }

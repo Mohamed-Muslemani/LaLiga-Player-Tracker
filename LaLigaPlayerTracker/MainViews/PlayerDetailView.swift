@@ -21,6 +21,7 @@ struct PlayerDetailView: View {
     @State private var realPlayer: Player? = nil
     @State private var stats: Statistics? = nil
     @State private var alertIsShowing: Bool = false
+    @State private var deleteAlertIsShowing: Bool = false
     @State private var isImageZoomed: Bool = false
     
     var body: some View {
@@ -43,9 +44,6 @@ struct PlayerDetailView: View {
                         Text(player.name ?? "No Name")
                             .font(.title2)
                             .bold()
-                            .onTapGesture(count: 2) {
-                                handleFavoriteTap()
-                            }
                         
                         Text(player.nationality ?? "No Nationality")
                             .font(.subheadline)
@@ -105,17 +103,51 @@ struct PlayerDetailView: View {
             }
         }
         .onAppear(){
-//            fetchData()
+            fetchData()
+        }
+        .onTapGesture(count: 2) {
+            handleFavoriteTap()
+        }
+        .onLongPressGesture {
+            deleteAlertIsShowing.toggle()
         }
          .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button("Favorite Player", systemImage: isFavorite ? "heart.fill" : "heart") {
-                    handleFavoriteTap()
+                    if(isFavorite) {
+                        deleteAlertIsShowing.toggle()
+                    } else {
+                        let favouritePlayer = FavouritePlayer(
+                            name: realPlayer?.name ?? "No Name",
+                            age: realPlayer?.age ?? 0,
+                            team: stats?.team.name ?? "No Team",
+                            nationality: realPlayer?.nationality ?? "No Nationality",
+                            height: realPlayer?.height ?? "No Height",
+                            weight: realPlayer?.weight ?? "No Weight",
+                            injured: realPlayer?.injured ?? false,
+                            photo: realPlayer?.photo ?? "",
+                            goals: stats?.goals.total ?? 0,
+                            assists: stats?.goals.assists ?? 0,
+                            position: stats?.games.position ?? "No position"
+                        )
+                        context.insert(favouritePlayer)
+                    }
                 }
             }
         }
         .alert("Player already in favourites", isPresented: $alertIsShowing) {
             Button("OK", role: .cancel) { }
+        }
+        .alert("Do you want to delete from favourites", isPresented: $deleteAlertIsShowing) {
+            Button("Cancel", role: .cancel) { }
+            Button("Delete", role: .destructive) {
+                if let favouritePlayerToDelete = favourites.first(where: { $0.name == realPlayer?.name ?? "No Name" }) {
+                    context.delete(favouritePlayerToDelete)
+                }
+                if context.hasChanges {
+                    try? context.save()
+                }
+            }
         }
     }
 
