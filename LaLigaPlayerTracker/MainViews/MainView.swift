@@ -31,13 +31,13 @@ struct MainView: View {
                 OnboardingView(
                     onBoarding: $showOnboarding,
                     titleText: "Favorite Players",
-                    descriptiontText: "Either by clicking on the heart icon or by double tapping on a player's name, you can add them to your favorites list.",
+                    descriptiontText: "Either by clicking on the heart icon or by double tapping on a player's name, you can add them to your favorites list. Also tap on the image to zoom in the photo.",
                     image: "star.fill"
                 )
                 OnboardingView(
                     onBoarding: $showOnboarding,
                     titleText: "Delete Players",
-                    descriptiontText: "Either by clicking on the x icon or by long pressing on a player's name, you can delete them from your favorites list. Or swipe left on a player in the favorites list.",
+                    descriptiontText: "Either by clicking on the x icon or by long pressing on a player's name, you can delete them from your favorites list. Or long press on a player in the favorites list.",
                     image: "trash"
                 )
                 OnboardingView(

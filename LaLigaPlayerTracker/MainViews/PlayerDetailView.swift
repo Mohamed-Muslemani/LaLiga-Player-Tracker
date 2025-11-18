@@ -177,7 +177,7 @@ struct PlayerDetailView: View {
     func fetchData() {
         Task {
             // Url to get results
-            let urlString = "https://v3.football.api-sports.io/players?id=\(player.id)&league=140&season=2022"
+            let urlString = "https://v3.football.api-sports.io/players?id=\(player.id)&league=140&season=2025"
             
             // Check if URL
             guard let url = URL(string: urlString) else{ return }
