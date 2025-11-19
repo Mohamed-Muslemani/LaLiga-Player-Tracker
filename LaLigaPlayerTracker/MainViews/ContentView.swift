@@ -13,20 +13,20 @@ struct ContentView: View {
     
     // Grid Columns
      var gridColumns = [
-        GridItem(.flexible(minimum: 25)),
-        GridItem(.flexible(minimum: 150,), alignment: .leading),
-        GridItem(.flexible(minimum: 30)),
-        GridItem(.flexible(minimum: 30)),
-        GridItem(.flexible(minimum: 20)),
-        GridItem(.flexible(minimum: 25)),
-        GridItem(.flexible(minimum: 30)),
-        GridItem(.flexible(minimum: 35))
+        GridItem(.flexible(minimum: 18)),
+        GridItem(.flexible(minimum: 130,), alignment: .leading),
+        GridItem(.flexible(minimum: 22)),
+        GridItem(.flexible(minimum: 22)),
+        GridItem(.flexible(minimum: 22)),
+        GridItem(.flexible(minimum: 22)),
+        GridItem(.flexible(minimum: 28)),
+        GridItem(.flexible(minimum: 28))
     ]
     
     var body: some View {
         NavigationStack {
             ScrollView {
-                ScrollView(.horizontal) {
+//                ScrollView(.horizontal) {
                     VStack {
                         LazyVGrid(columns: gridColumns) {
                             Text("")
@@ -37,7 +37,8 @@ struct ContentView: View {
                             Text("L")
                             Text("GD")
                             Text("PTS")
-                        }
+                        } .font(.caption)
+                            .bold()
                         
                         if let league = result.first?.league,
                            let standings = league.standings.first {
@@ -50,6 +51,7 @@ struct ContentView: View {
                                             ImageView(path: team.team.logo)
                                                 .frame(width: 30, height: 30)
                                             Text(team.team.name)
+                                                .lineLimit(1)
                                         }
                                         Text("\(team.all.played)")
                                         Text("\(team.all.win)")
@@ -57,7 +59,7 @@ struct ContentView: View {
                                         Text("\(team.all.lose)")
                                         Text("\(team.goalsDiff)")
                                         Text("\(team.points)")
-                                    }
+                                    }.font(.caption)
                                 }
                             }
                         } else {
@@ -66,7 +68,7 @@ struct ContentView: View {
                         }
                     }
                     .padding(.top, 10)
-                }
+//                }
                 
                 .navigationTitle("La Liga Standings")
                 .onAppear(perform: fetchData)
