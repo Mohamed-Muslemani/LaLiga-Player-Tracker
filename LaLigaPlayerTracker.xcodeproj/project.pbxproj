@@ -12,6 +12,8 @@
 
 /* Begin PBXFileReference section */
 		2339AB2D2ECCF0BD00996493 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
+		23AA10012F0B000000000001 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		23AA10022F0B000000000001 /* Secrets.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig.example; sourceTree = "<group>"; };
 		23BD4AC12E7AFFDA009D10FF /* LaLigaPlayerTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LaLigaPlayerTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -51,6 +53,8 @@
 			isa = PBXGroup;
 			children = (
 				2339AB2D2ECCF0BD00996493 /* Launch Screen.storyboard */,
+				23AA10012F0B000000000001 /* Config.xcconfig */,
+				23AA10022F0B000000000001 /* Secrets.xcconfig.example */,
 				23BD4AC32E7AFFDA009D10FF /* LaLigaPlayerTracker */,
 				23BD4AC22E7AFFDA009D10FF /* Products */,
 			);
@@ -266,6 +270,7 @@
 		};
 		23BD4ACD2E7AFFDC009D10FF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 23AA10012F0B000000000001 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -274,6 +279,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LaLigaPlayerTracker/Info.plist;
+				INFOPLIST_KEY_APIFootballKey = "$(API_FOOTBALL_KEY)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -296,6 +302,7 @@
 		};
 		23BD4ACE2E7AFFDC009D10FF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 23AA10012F0B000000000001 /* Config.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -304,6 +311,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LaLigaPlayerTracker/Info.plist;
+				INFOPLIST_KEY_APIFootballKey = "$(API_FOOTBALL_KEY)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

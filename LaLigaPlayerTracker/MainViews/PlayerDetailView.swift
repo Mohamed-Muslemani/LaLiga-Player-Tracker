@@ -176,14 +176,19 @@ struct PlayerDetailView: View {
     //MARK: Fetch Data
     func fetchData() {
         Task {
+            guard let apiKey = APIConfig.footballAPIKey else {
+                print("Missing API_FOOTBALL_KEY. Add it to Secrets.xcconfig.")
+                return
+            }
+
             // Url to get results
-            let urlString = "https://v3.football.api-sports.io/players?id=\(player.id)&league=140&season=2025"
+            let urlString = "https://v3.football.api-sports.io/players?id=\(player.id)&league=140&season=2022"
             
             // Check if URL
             guard let url = URL(string: urlString) else{ return }
             
             var request = URLRequest(url: url)
-            request.addValue( "eb5ffd2b570013d9de8711c3fc98053f", forHTTPHeaderField: "x-apisports-key")
+            request.addValue(apiKey, forHTTPHeaderField: "x-apisports-key")
             
             do {
                 // Fetch data from URL
